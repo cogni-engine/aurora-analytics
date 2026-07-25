@@ -56,7 +56,7 @@ var AuroraData = (function () {
     var byPlan = {};
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
-      var key = String(new Date(r.date).getDate());
+      var key = r.date;
       var plan = (byPlan[r.plan] = byPlan[r.plan] || {});
       plan[key] = (plan[key] || 0) + r.mrr;
     }

@@ -21,11 +21,19 @@
 [data-theme='dark'] {
   --page: #0d0d0d;
   --surface: #1a1a19;
-  --ink-1: #ffffff;
-  --ink-2: #c3c2b7;
-  --gridline: #2c2c2a;
+  --text-1: #ffffff;
+  --text-2: #c3c2b7;
+  --muted: #898781;
+  --grid-line: #2c2c2a;
+  --baseline: #383835;
   --border: rgba(255, 255, 255, 0.1);
+  --good: #0ca30c;
   --accent: #3987e5;
+  --series-1: #3987e5;
+  --series-2: #199e70;
+  --series-3: #c98500;
+  --tooltip-bg: #fcfcfb;
+  --tooltip-ink: #0b0b0b;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -129,10 +137,10 @@ body {
 /* ── KPI tiles ───────────────────────────────────────────────────── */
 
 .kpis {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
 }
-.kpi { min-width: 300px; flex: 1; }
 .kpi {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -150,8 +158,7 @@ body {
 .chart-sm { height: 210px; }
 .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-.card { position: relative; }
-.legend { display: flex; gap: 14px; align-items: center; position: absolute; top: 128px; left: 34px; }
+.legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding-top: 2px; }
 .legend .item { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12.5px; }
 .legend .swatch { width: 9px; height: 9px; border-radius: 3px; }
 
