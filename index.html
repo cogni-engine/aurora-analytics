@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurora — Revenue Analytics</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 L21 20 H16.6 L12 10.4 L7.4 20 H3 Z" />
+    </svg>
+    <span class="wordmark">Aurora</span>
+    <nav class="nav">
+      <a class="active" href="#">Overview</a>
+      <a href="#">Reports</a>
+      <a href="#">Accounts</a>
+      <a href="#">Settings</a>
+    </nav>
+  </div>
+  <div class="controls">
+    <select id="range" class="range" aria-label="Date range">
+      <option value="30">Last 30 days</option>
+      <option value="60">Last 60 days</option>
+      <option value="90" selected>Last 90 days</option>
+    </select>
+    <button id="theme" class="theme-toggle" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" class="icon-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></g></svg>
+      <svg viewBox="0 0 24 24" class="icon-moon" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Monthly recurring revenue</h2>
+        <p class="sub">Daily MRR by plan, USD</p>
+      </div>
+      <div class="legend" id="mrr-legend"></div>
+    </div>
+    <div class="chart" id="mrr-chart"></div>
+  </section>
+
+  <div class="row">
+    <section class="card grow">
+      <div class="card-head">
+        <div>
+          <h2>New signups</h2>
+          <p class="sub">Per week</p>
+        </div>
+      </div>
+      <div class="chart chart-sm" id="signups-chart"></div>
+    </section>
+    <section class="card side">
+      <div class="card-head"><div><h2>Top accounts</h2><p class="sub">By MRR</p></div></div>
+      <ol class="accounts" id="accounts"></ol>
+    </section>
+  </div>
+</main>
+
+<div class="tooltip" id="tooltip" hidden></div>
+
+<script src="./data.js"></script>
+<script src="./charts.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

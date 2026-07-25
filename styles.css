@@ -1,0 +1,198 @@
+/* Aurora dashboard — design tokens + layout. */
+
+:root {
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --text-1: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #898781;
+  --grid-line: #e1e0d9;
+  --baseline: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.1);
+  --good: #006300;
+  --accent: #2a78d6;
+  --series-1: #2a78d6;
+  --series-2: #1baf7a;
+  --series-3: #eda100;
+  --tooltip-bg: #0b0b0b;
+  --tooltip-ink: #fcfcfb;
+}
+
+[data-theme='dark'] {
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --ink-1: #ffffff;
+  --ink-2: #c3c2b7;
+  --gridline: #2c2c2a;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #3987e5;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--page);
+  color: var(--text-1);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo { width: 22px; height: 22px; fill: var(--accent); }
+.wordmark { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+
+.nav { display: flex; gap: 4px; margin-left: 20px; }
+.nav a {
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.nav a.active { color: var(--text-1); background: var(--page); }
+.nav a:hover { color: var(--text-1); }
+
+.controls { display: flex; align-items: center; gap: 10px; }
+.range {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-1);
+  border-radius: 8px;
+  padding: 7px 28px 7px 12px;
+  font: inherit;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.theme-toggle svg { width: 17px; height: 17px; stroke: var(--text-2); fill: none; stroke-width: 1.6; }
+.icon-moon { display: none; }
+[data-theme='dark'] .icon-moon { display: block; }
+[data-theme='dark'] .icon-sun { display: none; }
+
+/* ── Page & cards ────────────────────────────────────────────────── */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.card h2 { font-size: 15px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+.row { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+@media (max-width: 860px) { .row { grid-template-columns: 1fr; } }
+
+/* ── KPI tiles ───────────────────────────────────────────────────── */
+
+.kpis {
+  display: flex;
+  gap: 16px;
+}
+.kpi { min-width: 300px; flex: 1; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.kpi .label { color: var(--text-2); font-size: 12.5px; font-weight: 500; }
+.kpi .value { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; margin-top: 6px; }
+.kpi .delta { font-size: 12.5px; margin-top: 4px; color: var(--good); font-weight: 550; }
+.kpi .delta.down { color: var(--muted); }
+
+/* ── Charts ──────────────────────────────────────────────────────── */
+
+.chart { position: relative; height: 280px; }
+.chart-sm { height: 210px; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.card { position: relative; }
+.legend { display: flex; gap: 14px; align-items: center; position: absolute; top: 128px; left: 34px; }
+.legend .item { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12.5px; }
+.legend .swatch { width: 9px; height: 9px; border-radius: 3px; }
+
+.grid-line { stroke: var(--grid-line); stroke-width: 1; }
+.axis-line { stroke: var(--baseline); stroke-width: 1; }
+.tick-label { fill: var(--muted); font-size: 11px; }
+.series-label { font-size: 11.5px; font-weight: 600; }
+.crosshair { stroke: var(--baseline); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* ── Top accounts ────────────────────────────────────────────────── */
+
+.accounts { list-style: none; padding: 2px 0 0; display: flex; flex-direction: column; }
+.accounts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--grid-line);
+}
+.accounts li:last-child { border-bottom: none; }
+.accounts .name { display: flex; align-items: center; gap: 9px; color: var(--text-1); }
+.accounts .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
+.accounts .amount { color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* ── Tooltip ─────────────────────────────────────────────────────── */
+
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  max-width: 240px;
+}
+.tooltip .t-date { opacity: 0.7; margin-bottom: 3px; }
+.tooltip .t-row { display: flex; align-items: center; gap: 6px; }
+.tooltip .t-row .swatch { width: 8px; height: 8px; border-radius: 2.5px; flex: none; }
+.tooltip .t-row .v { margin-left: auto; font-variant-numeric: tabular-nums; padding-left: 12px; }
