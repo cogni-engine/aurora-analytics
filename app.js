@@ -44,6 +44,33 @@
     });
   }
 
+  /* Accounts panel -> CSV download (finance pulls this into their BI tool). */
+  function accountsCsv() {
+    var rows = [['account', 'mrr_usd_per_month']];
+    AuroraData.accounts.forEach(function (a) {
+      rows.push([a.name, a.mrr]);
+    });
+    return rows
+      .map(function (r) {
+        return r
+          .map(function (v) {
+            v = String(v);
+            return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+          })
+          .join(',');
+      })
+      .join('\n');
+  }
+
+  document.getElementById('export-csv').addEventListener('click', function () {
+    var blob = new Blob([accountsCsv()], { type: 'text/csv;charset=utf-8' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'aurora-top-accounts.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
   function render() {
     var days = Number(document.getElementById('range').value);
     var series = AuroraData.aggregateDaily(raw, days);
